@@ -133,6 +133,23 @@ function validatePayload(body) {
   const selectedNone = answers.products.includes('Ninguno de los anteriores');
   const unlistedProduct = cleanText(answers.other_solution?.name, 200);
   if (selectedNone && !unlistedProduct) return { error: 'Indica qué producto o servicio tiene con Ignite.' };
+  const requiredRatings = [
+    ['Koha', 'koha', ['m7-1', 'm7-2']],
+    ['DSpace', 'dspace', ['m22-1', 'm22-2']]
+  ];
+  const ratingOptions = new Set(['1', '2', '3', '4', '5', 'No aplica o no lo sé']);
+  for (const [product, block, keys] of requiredRatings) {
+    if (!answers.products.includes(product)) continue;
+    const ratings = answers.bank?.product?.[block];
+    if (!keys.every((key) => ratingOptions.has(ratings?.[key]))) {
+      return { error: `Completa las valoraciones de satisfacción general e innovación de ${product}.`, step: 'product-evaluations' };
+    }
+  }
+  const learningOnly = answers.products.every((product) => product === '4PROT' || product === 'CloudLabs');
+  const idealTechnology = learningOnly ? answers.bank?.learning_priorities?.t15 : answers.bank?.priorities?.['ideal-technology'];
+  if (!cleanText(idealTechnology)) {
+    return { error: 'Responde la pregunta sobre la tecnología, herramienta o producto ideal para tu institución.', step: 'future' };
+  }
   answers.other_solution = selectedNone ? { name: unlistedProduct } : {};
   return {
     answers,
@@ -154,7 +171,7 @@ app.get('/api/health', (_req, res) => {
 app.post('/api/submit', async (req, res) => {
   if (!pool) return res.status(503).json({ error: 'El almacenamiento aún no está configurado. Agrega DATABASE_URL en Render.' });
   const parsed = validatePayload(req.body);
-  if (parsed.error) return res.status(400).json({ error: parsed.error });
+  if (parsed.error) return res.status(400).json({ error: parsed.error, step: parsed.step });
 
   const id = crypto.randomUUID();
   const startedAt = new Date(req.body.startedAt || Date.now());

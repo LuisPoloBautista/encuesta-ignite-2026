@@ -391,10 +391,12 @@ assert set(priority_54.xpath('.//input/@value')) == {"Aumente", "Se mantenga", "
 priority_55 = fragment(question(bank, "priorities", "5.5"))
 assert len(priority_55.xpath('.//input[@type="checkbox"]')) == 12
 assert priority_55.xpath('.//*[@data-group and @data-max="3"]//input[@value="Ninguna por ahora" and @data-exclusive]')
-for code in ("5.6", "5.7"):
-    optional_priority = fragment(question(bank, "priorities", code))
-    assert optional_priority.get("data-optional") == "true"
-    assert optional_priority.xpath('.//textarea[not(@required)]')
+priority_56 = fragment(question(bank, "priorities", "5.6"))
+assert priority_56.get("data-optional") is None
+assert priority_56.xpath('.//textarea[@data-key="bank.priorities.ideal-technology"][@required]')
+priority_57 = fragment(question(bank, "priorities", "5.7"))
+assert priority_57.get("data-optional") == "true"
+assert priority_57.xpath('.//textarea[not(@required)]')
 
 learning_priority_codes = [item["code"] for item in bank["learning_priorities"]]
 assert learning_priority_codes == ["5A·F", "5B", "5C", "5D"]

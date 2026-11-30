@@ -713,7 +713,9 @@ function validateStep() {
   syncInputs();
   errorBox.hidden = true;
   stage.querySelectorAll('.invalid').forEach((element) => element.classList.remove('invalid'));
-  const invalidField = [...stage.querySelectorAll('[required]')].find((input) => !input.checkValidity());
+  const invalidField = [...stage.querySelectorAll('[required]')].find((input) =>
+    !input.checkValidity() || (input.willValidate && input.matches('textarea') && !input.value.trim())
+  );
   if (invalidField) {
     invalidField.closest('.field')?.classList.add('invalid');
     invalidField.focus();
@@ -974,7 +976,17 @@ async function submitSurvey() {
       body:JSON.stringify({ startedAt: state.startedAt, answers:sanitizedAnswers() })
     });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'No se pudo guardar la respuesta.');
+    if (!response.ok) {
+      const targetIndex = visibleSteps().findIndex((step) => step.id === result.step);
+      if (targetIndex >= 0) {
+        currentIndex = targetIndex;
+        renderStep();
+        nextButton.disabled = false;
+        showError(result.error);
+        return;
+      }
+      throw new Error(result.error || 'No se pudo guardar la respuesta.');
+    }
     isSubmitted = true;
     localStorage.removeItem(DRAFT_KEY);
     actions.hidden = true;

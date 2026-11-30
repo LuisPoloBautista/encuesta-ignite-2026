@@ -723,7 +723,7 @@ PRIORITIES_2027_HTML = """
     </div>
   </div>
   <div class="q">
-    <div class="q-head"><span class="code">5.6</span><h4>¿Qué tecnología, herramienta o producto sería ideal para su institución y le gustaría que hiciera parte del portafolio de Ignite?</h4><span class="chip-opt">Opcional</span></div>
+    <div class="q-head"><span class="code">5.6</span><h4>¿Qué tecnología, herramienta o producto sería ideal para su institución y le gustaría que hiciera parte del portafolio de Ignite?</h4></div>
     <textarea class="field" name="ideal-technology" rows="3" aria-label="Respuesta"></textarea>
   </div>
   <div class="q">
