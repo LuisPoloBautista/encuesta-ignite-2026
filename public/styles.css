@@ -465,6 +465,7 @@ h1, h2, h3 { margin-top: 0; font-family: Manrope, "DM Sans", sans-serif; line-he
 .coverage-progress, .mini-progress { position: relative; height: 8px; overflow: hidden; border-radius: 99px; background: #ece8e4; }
 .coverage-progress span, .mini-progress span { display: block; height: 100%; border-radius: inherit; background: var(--orange); }
 .coverage-progress i { position: absolute; top: -2px; width: 2px; height: 12px; background: #272d3f; }
+.goal-progress { height: 9px; margin: 2px 0 4px; }
 .compact-filter { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .8rem; font-weight: 700; }
 .compact-filter select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: white; }
 .institution-table-wrap { max-height: 390px; overflow: auto; border: 1px solid var(--line); border-radius: 13px; }

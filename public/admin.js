@@ -42,8 +42,8 @@ function renderTerritories(territories, overall) {
     <article class="territory-card">
       <div><h3>${escapeHtml(item.territory)}</h3><strong>${item.percentage}%</strong></div>
       <p>${item.responded} de ${item.total} instituciones respondieron</p>
-      <div class="coverage-progress"><span style="width:${Math.min(item.percentage, 100)}%"></span><i style="left:90%" title="Meta 90%"></i></div>
-      <small>Pendientes totales: <b>${item.missing}</b>. Faltan <b>${item.remainingToGoal}</b> para llegar a ${item.goalCount} instituciones (90%).</small>
+      <div class="coverage-progress"><span style="width:${Math.min(item.percentage, 100)}%"></span><i style="left:${item.goalPercentage}%" title="Meta ${item.goalPercentage}%"></i></div>
+      <small>Pendientes totales: <b>${item.missing}</b>. Faltan <b>${item.remainingToGoal}</b> para llegar a ${item.goalCount} instituciones (${item.goalPercentage}%).</small>
     </article>`).join('');
   document.getElementById('territory-summary-body').innerHTML = [...territories, { territory:'Total', ...overall }].map((item) => `
     <tr><td><strong>${escapeHtml(item.territory)}</strong></td><td>${item.total}</td><td>${item.responded}</td><td>${item.missing}</td><td>${item.percentage}%</td></tr>`).join('');
@@ -85,7 +85,13 @@ function renderStats(stats) {
   document.getElementById('coverage-responded').textContent = overall.responded;
   document.getElementById('coverage-total').textContent = limitedScope ? 'con 4PROT, CloudLabs o ambos' : `de ${overall.total} clientes · ${overall.missing} pendientes`;
   document.getElementById('coverage-percentage').textContent = `${overall.percentage}%`;
+  document.getElementById('coverage-progress-fill').style.width = `${overall.percentage}%`;
+  document.getElementById('coverage-goal-marker').style.left = `${overall.goalPercentage}%`;
+  document.getElementById('coverage-goal-detail').textContent = `Meta del ${overall.goalPercentage}%: ${overall.goalCount} de ${overall.total} instituciones`;
   document.getElementById('remaining-goal').textContent = overall.remainingToGoal;
+  document.getElementById('remaining-goal-detail').textContent = overall.remainingToGoal === 0
+    ? 'Meta alcanzada'
+    : `${overall.responded} de ${overall.goalCount} necesarias ya respondieron`;
   document.getElementById('last-updated').textContent = `Actualizado: ${new Date(stats.updatedAt).toLocaleString('es-MX')}`;
   institutionRows = stats.institutions || [];
   const unmatched = stats.otherRespondents || [];

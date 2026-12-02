@@ -39,9 +39,13 @@
       <div class="dashboard-heading"><div><span class="step-kicker">Avance en tiempo real</span><h2 id="dashboard-title">Cobertura de clientes</h2></div><small id="last-updated"></small></div>
       <div class="dashboard-kpis">
         <article><span>Respuestas recibidas</span><strong id="response-total">0</strong><small>envíos totales</small></article>
-        <article><span>Instituciones respondieron</span><strong id="coverage-responded">0</strong><small id="coverage-total">de 59 clientes</small></article>
-        <article class="goal-card" id="coverage-goal-card"><span>Cobertura actual</span><strong id="coverage-percentage">0%</strong><small>meta: 90%</small></article>
-        <article id="remaining-goal-card"><span>Faltan para la meta</span><strong id="remaining-goal">0</strong><small>instituciones</small></article>
+        <article><span>Instituciones respondieron</span><strong id="coverage-responded">0</strong><small id="coverage-total"></small></article>
+        <article class="goal-card" id="coverage-goal-card">
+          <span>Cobertura actual</span><strong id="coverage-percentage">0%</strong>
+          <div class="coverage-progress goal-progress" aria-hidden="true"><span id="coverage-progress-fill"></span><i id="coverage-goal-marker"></i></div>
+          <small id="coverage-goal-detail"></small>
+        </article>
+        <article id="remaining-goal-card"><span>Faltan para la meta</span><strong id="remaining-goal">0</strong><small id="remaining-goal-detail"></small></article>
       </div>
 
       <section class="dashboard-section" id="territory-section">

@@ -293,5 +293,10 @@
     "name": "Universidad Austral",
     "country": "Argentina",
     "territory": "Centro y Sudamérica"
+  },
+  {
+    "name": "Universidad Regiomontana (U-ERRE)",
+    "country": "México",
+    "territory": "Centro y Sudamérica"
   }
 ]

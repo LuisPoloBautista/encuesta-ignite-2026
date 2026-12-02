@@ -45,4 +45,19 @@ mexicoCases.forEach(([submitted, expected]) => {
   assert.equal(institution?.name, expected);
   assert.equal(institution.territory, 'México');
 });
-console.log(`Conciliación de instituciones: ${cases.size + mexicoCases.length} variantes verificadas.`);
+const dashboardCases = [
+  ['AREANDINA', 'Fundación Universitaria del Área Andina', 'Centro y Sudamérica'],
+  ['Centro de Investigación en Matemáticas', 'Centro de Investigación en Matemáticas CIMAT', 'México'],
+  ['TALISIS', 'Universidad Interamericana para el Desarrollo (UNID)', 'México'],
+  ['UCIMED', 'Universidad de Ciencias Médicas (UCIMED)', 'Centro y Sudamérica'],
+  ['UNACHI', 'Universidad Autónoma de Chiriquí (UNACHI)', 'Centro y Sudamérica'],
+  ['Universidad Nacional', 'Universidad Nacional de Costa Rica (UNA)', 'Centro y Sudamérica'],
+  ['Universidad Regiomontana', 'Universidad Regiomontana (U-ERRE)', 'Centro y Sudamérica']
+];
+dashboardCases.forEach(([submitted, expected, territory]) => {
+  const institution = matchTargetInstitution(submitted);
+  assert.equal(institution?.name, expected, submitted);
+  assert.equal(institution.territory, territory, submitted);
+});
+assert.equal(matchTargetInstitution('UERRE').country, 'México');
+console.log(`Conciliación de instituciones: ${cases.size + mexicoCases.length + dashboardCases.length} variantes verificadas.`);

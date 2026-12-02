@@ -33,9 +33,9 @@ readme = (ROOT / "README.md").read_text(encoding="utf-8")
 institutions = json.loads((ROOT / "config" / "institutions.json").read_text(encoding="utf-8"))
 question_labels = json.loads((ROOT / "public" / "question-labels.json").read_text(encoding="utf-8"))
 
-assert len(institutions) == 59
+assert len(institutions) == 60
 assert sum(item["territory"] == "México" for item in institutions) == 20
-assert sum(item["territory"] == "Centro y Sudamérica" for item in institutions) == 39
+assert sum(item["territory"] == "Centro y Sudamérica" for item in institutions) == 40
 assert next(item for item in institutions if item["name"].startswith("Universidad Gerardo Barrios"))["country"] == "El Salvador"
 assert next(item for item in institutions if item["name"].startswith("Fundación Universitaria del Área Andina"))["country"] == "Colombia"
 assert "const COVERAGE_GOAL = 0.90" in server
