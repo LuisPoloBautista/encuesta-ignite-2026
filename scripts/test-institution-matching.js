@@ -47,7 +47,9 @@ mexicoCases.forEach(([submitted, expected]) => {
 });
 const dashboardCases = [
   ['AREANDINA', 'Fundación Universitaria del Área Andina', 'Centro y Sudamérica'],
+  ['Centro de Investigación y Desarrollo Tecnológico en Electroquímica, S.C.', 'Centro de Investigación y Desarrollo Tecnológico en Electroquímica CIDETEQ', 'México'],
   ['Centro de Investigación en Matemáticas', 'Centro de Investigación en Matemáticas CIMAT', 'México'],
+  ['Centro de Ivestigación en Matemáticas', 'Centro de Investigación en Matemáticas CIMAT', 'México'],
   ['TALISIS', 'Universidad Interamericana para el Desarrollo (UNID)', 'México'],
   ['UCIMED', 'Universidad de Ciencias Médicas (UCIMED)', 'Centro y Sudamérica'],
   ['UNACHI', 'Universidad Autónoma de Chiriquí (UNACHI)', 'Centro y Sudamérica'],
