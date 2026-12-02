@@ -38,7 +38,7 @@ assert sum(item["territory"] == "México" for item in institutions) == 20
 assert sum(item["territory"] == "Centro y Sudamérica" for item in institutions) == 40
 assert next(item for item in institutions if item["name"].startswith("Universidad Gerardo Barrios"))["country"] == "El Salvador"
 assert next(item for item in institutions if item["name"].startswith("Fundación Universitaria del Área Andina"))["country"] == "Colombia"
-assert "const COVERAGE_GOAL = 0.90" in server
+assert "const COVERAGE_GOAL = 0.75" in server
 
 commercial_1a = fragment(question(bank, "commercial", "1A"))
 assert not commercial_1a.xpath('.//input[@value="6" or @value="7"]')
